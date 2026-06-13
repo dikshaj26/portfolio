@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Diksha Jain — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #1E50A0;
+      --blue-light: #2563c7;
+      --blue-faint: #eef3fb;
+      --black: #111827;
+      --gray: #6B7280;
+      --gray-light: #F3F6FA;
+      --white: #ffffff;
+      --border: #E5EAF2;
+      --radius: 10px;
+      --font: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--black); background: var(--white); line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100; padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px;
+    }
+    .nav-logo { font-weight: 700; font-size: 1.05rem; color: var(--blue); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.875rem; color: var(--gray); font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* SECTIONS */
+    section { padding: 80px 2rem; max-width: 900px; margin: 0 auto; }
+    .section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+    h2 { font-size: 1.75rem; font-weight: 700; color: var(--black); margin-bottom: 2rem; letter-spacing: -0.5px; }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px; max-width: 900px; margin: 0 auto; }
+    .hero-tag { display: inline-block; background: var(--blue-faint); color: var(--blue); font-size: 0.78rem; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 1.25rem; }
+    .hero-name { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; letter-spacing: -1px; line-height: 1.15; margin-bottom: 1rem; }
+    .hero-name span { color: var(--blue); }
+    .hero-sub { font-size: 1.05rem; color: var(--gray); max-width: 540px; margin-bottom: 2rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { padding: 10px 22px; border-radius: var(--radius); font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.2s; border: none; display: inline-block; }
+    .btn-primary { background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--blue-light); }
+    .btn-outline { background: transparent; color: var(--blue); border: 1.5px solid var(--blue); }
+    .btn-outline:hover { background: var(--blue-faint); }
+    .hero-links { display: flex; gap: 1.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .hero-links a { font-size: 0.82rem; color: var(--gray); text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 5px; transition: color 0.2s; }
+    .hero-links a:hover { color: var(--blue); }
+    .hero-links svg { width: 15px; height: 15px; }
+
+    .divider { border: none; border-top: 1px solid var(--border); max-width: 900px; margin: 0 auto; }
+
+    /* ABOUT */
+    #about p { font-size: 1rem; color: #374151; max-width: 680px; line-height: 1.8; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .skill-card { background: var(--gray-light); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
+    .skill-card h4 { font-size: 0.78rem; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 0.5rem; }
+    .skill-card p { font-size: 0.85rem; color: #374151; line-height: 1.6; }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.25rem; }
+    .project-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; transition: box-shadow 0.2s, transform 0.2s; text-decoration: none; color: inherit; display: block; }
+    .project-card:hover { box-shadow: 0 6px 24px rgba(30,80,160,0.10); transform: translateY(-2px); }
+    .project-tag { font-size: 0.72rem; font-weight: 600; color: var(--blue); background: var(--blue-faint); padding: 2px 10px; border-radius: 20px; display: inline-block; margin-bottom: 0.75rem; }
+    .project-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--black); }
+    .project-card p { font-size: 0.85rem; color: var(--gray); line-height: 1.65; }
+    .project-footer { margin-top: 1rem; font-size: 0.78rem; color: var(--blue); font-weight: 600; }
+
+    /* EXPERIENCE */
+    .exp-card { border-left: 3px solid var(--blue); padding-left: 1.25rem; margin-bottom: 1.75rem; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .exp-title { font-weight: 700; font-size: 1rem; }
+    .exp-company { color: var(--blue); font-weight: 500; font-size: 0.9rem; }
+    .exp-date { font-size: 0.78rem; color: var(--gray); background: var(--gray-light); padding: 2px 10px; border-radius: 20px; font-weight: 500; white-space: nowrap; }
+    .exp-card ul { margin-top: 0.6rem; padding-left: 1.1rem; }
+    .exp-card li { font-size: 0.875rem; color: #374151; margin-bottom: 0.3rem; line-height: 1.6; }
+
+    /* CERTS */
+    .cert-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .cert-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.9rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--gray-light); }
+    .cert-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); margin-top: 6px; flex-shrink: 0; }
+    .cert-item h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 2px; }
+    .cert-item p { font-size: 0.8rem; color: var(--gray); }
+
+    /* CONTACT */
+    #contact { text-align: center; }
+    #contact h2 { margin-bottom: 0.5rem; }
+    #contact p { color: var(--gray); margin-bottom: 2rem; font-size: 0.95rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    footer { text-align: center; padding: 1.5rem; font-size: 0.78rem; color: var(--gray); border-top: 1px solid var(--border); }
+
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#hero">Diksha Jain</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Open to opportunities · 2027 Batch</div>
+  <h1 class="hero-name">Hi, I'm <span>Diksha Jain</span></h1>
+  <p class="hero-sub">CS undergraduate at KU (PIET) with hands-on experience in Data Analytics, UI/UX Design, and software development. I turn data into insights and ideas into interfaces.</p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-primary">View Projects</a>
+    <a href="#contact" class="btn btn-outline">Get in Touch</a>
+  </div>
+  <div class="hero-links">
+    <a href="https://github.com/dikshaj26" target="_blank">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.7.82.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      github.com/dikshaj26
+    </a>
+    <a href="https://www.linkedin.com/in/diksha-jain-b6a95b299" target="_blank">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn
+    </a>
+    <a href="mailto:dikshajain16141@gmail.com">
+      <svg fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      dikshajain16141@gmail.com
+    </a>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About Me</div>
+  <h2>Who I am</h2>
+  <p>I'm a Computer Science undergraduate (2027) at Kurukshetra University (PIET) with a CGPA of 7.5. I work across two worlds — data and design. On the data side, I build dashboards, run SQL queries, and extract insights from large datasets. On the design side, I create clean, user-friendly interfaces in Figma. I'm passionate about technology that's both functional and beautiful.</p>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I know</div>
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><h4>Languages</h4><p>Python, C++, C, HTML, CSS, JavaScript</p></div>
+    <div class="skill-card"><h4>Data & Analytics</h4><p>SQL (MySQL, PostgreSQL), Pandas, NumPy, Matplotlib, Seaborn, EDA, ETL, KPI Tracking</p></div>
+    <div class="skill-card"><h4>Visualization & Stats</h4><p>Power BI, MS Excel, Descriptive Statistics, Trend Analysis, Forecasting, Churn Analysis</p></div>
+    <div class="skill-card"><h4>Design</h4><p>Figma, Adobe XD, Canva</p></div>
+    <div class="skill-card"><h4>Tools</h4><p>VS Code, Git, GitHub</p></div>
+    <div class="skill-card"><h4>Core Concepts</h4><p>Dashboard Development, UI/UX Design, OOPS, System Design Fundamentals, Business Intelligence, Prompt Engineering</p></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">My Work</div>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+
+    <a class="project-card" href="https://github.com/dikshaj26/churn_analysis_project" target="_blank">
+      <span class="project-tag">SQL · Power BI · Python</span>
+      <h3>Customer Churn Prediction & Analysis</h3>
+      <p>Executed advanced SQL queries on 10,000+ customer records to identify churn patterns and high-risk segments. Built an interactive Power BI dashboard with churn KPIs for real-time retention monitoring.</p>
+      <div class="project-footer">View on GitHub →</div>
+    </a>
+
+    <a class="project-card" href="https://drive.google.com/file/d/1tFoUQcsSzpngRqqzNZkX1pshDrMDxZ6z/view?usp=drive_link" target="_blank">
+      <span class="project-tag">Figma · UI/UX</span>
+      <h3>CozyGo — Stay Booking Interface</h3>
+      <p>Designed an Airbnb-inspired travel accommodation booking UI with a warm color palette, intuitive navigation, and seamless booking flow focused on user comfort and trust.</p>
+      <div class="project-footer">View Design →</div>
+    </a>
+
+    <a class="project-card" href="https://drive.google.com/file/d/1_P6p4mE4OkHmPyjkUzzk1L-t0B2c8Y_d/view?usp=drive_link" target="_blank">
+      <span class="project-tag">Figma · UI/UX</span>
+      <h3>Digital Agency Landing Page Redesign</h3>
+      <p>Redesigned a full agency landing page with hero section, project showcase grid, client testimonials, and CTA footer. Applied clean typography and trust-building elements to improve engagement.</p>
+      <div class="project-footer">View Design →</div>
+    </a>
+
+    <a class="project-card" href="https://github.com/dikshaj26/excel_project" target="_blank">
+      <span class="project-tag">Excel · PivotTables · Power Pivot</span>
+      <h3>Excel Sales Performance Dashboard</h3>
+      <p>Built a dynamic Excel dashboard using PivotTables, Power Pivot, and slicers to analyze sales across occasions, cities, and time periods. Automated reporting to reduce manual effort.</p>
+      <div class="project-footer">View on GitHub →</div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience & Certifications</div>
+  <h2>Work & Learning</h2>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-title">Creative Design & Data Intern</div>
+        <div class="exp-company">Sofunky</div>
+      </div>
+      <span class="exp-date">Mar 2025 – Apr 2025</span>
+    </div>
+    <ul>
+      <li>Designed 10+ data-driven digital assets and LinkedIn reports, achieving a <strong>15% increase in audience engagement</strong>.</li>
+      <li>Conducted competitive research and translated findings into structured visual presentations for stakeholder communication.</li>
+    </ul>
+  </div>
+
+  <div class="cert-list">
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><h4>Complete Data Analyst Bootcamp — Udemy</h4><p>Data wrangling, EDA, visualization, and insights generation</p></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><h4>4-Week C++ Virtual Internship — Codsoft</h4><p>Built 3+ projects; hands-on C++ concepts and techniques</p></div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-dot"></div>
+      <div><h4>🏆 3rd Place — Logo Designing Competition, PIET Panipat</h4><p>Designed official Tech Vision Club logo · Top 3 out of 50+ participants</p></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in Touch</div>
+  <h2>Let's connect</h2>
+  <p>Open to internships, placements, and collaborations.</p>
+  <div class="contact-links">
+    <a href="mailto:dikshajain16141@gmail.com" class="btn btn-primary">Send an Email</a>
+    <a href="https://www.linkedin.com/in/diksha-jain-b6a95b299" target="_blank" class="btn btn-outline">LinkedIn</a>
+    <a href="https://github.com/dikshaj26" target="_blank" class="btn btn-outline">GitHub</a>
+  </div>
+</section>
+
+<footer>© 2025 Diksha Jain · Built with HTML, CSS & JS</footer>
+
+<script>
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--blue)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
